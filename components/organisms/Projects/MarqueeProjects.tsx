@@ -1,4 +1,5 @@
 import AutoScroll from 'embla-carousel-auto-scroll';
+import { useState } from 'react';
 
 import type { Project } from './GridProjects';
 
@@ -29,8 +30,11 @@ export default function MarqueeProjects({ projects, rows }: MarqueeProjectsHoriz
 		.sort((a, b) => b.stargazers_count - a.stargazers_count)
 		.slice(0, 5)
 		.map((project) => project.id);
-	const threeMonthsAgo = new Date(new Date().setMonth(new Date().getMonth() - 6));
-
+	const [sixMonthsAgo] = useState(() => {
+		const date = new Date();
+		date.setMonth(date.getMonth() - 6);
+		return date;
+	});
 
 	return (
 		<div
@@ -71,7 +75,7 @@ export default function MarqueeProjects({ projects, rows }: MarqueeProjectsHoriz
 														 language: project.language ?? undefined,
 													 }}
 													 license={project.license?.spdx_id ?? undefined}
-													 newest={new Date(project.created_at) > threeMonthsAgo}
+													 newest={new Date(project.created_at) > sixMonthsAgo}
 													 hotest={mostPopularProjects.includes(project.id)}
 													 className="w-[18rem] md:w-[24rem] lg:w-[26rem] xl:w-[27.1rem]"
 										/>
