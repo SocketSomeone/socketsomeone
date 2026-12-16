@@ -84,6 +84,8 @@ export default function Footer() {
 		}, {} as Record<string, boolean>),
 	);
 
+	const [currentYear] = useState(() => new Date().getFullYear());
+
 	const toggleSection = useCallback((title: string) => {
 		setOpenSections((prev) => ({
 			...prev,
@@ -227,7 +229,7 @@ export default function Footer() {
 				</p>
 
 				<p className="text-xs font-medium mb-2 text-muted-foreground">
-					© 2020 - {new Date().getFullYear()} • Built by Alexey Filippov •{' '}
+					© 2020 - {currentYear} • Built by Alexey Filippov •{' '}
 					<a
 						href="https://github.com/SocketSomeone/socketsomeone"
 						className="border-b border-transparent hover:border-black/10 dark:hover:border-white/10 transition-colors"

@@ -110,11 +110,11 @@ export default function GridProjects({ projects }: GridProjectsProps) {
 		[projects],
 	);
 
-	const sixMonthsAgo = useMemo(() => {
+	const [sixMonthsAgo] = useState(() => {
 		const date = new Date();
 		date.setMonth(date.getMonth() - 6);
 		return date;
-	}, []);
+	});
 
 	const languageOptions = useMemo(() => getLanguageOptions(projects), [projects]);
 
